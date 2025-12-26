@@ -1,26 +1,418 @@
 @import "tailwindcss";
 
+/* Bill Aesthetic - Retro Receipt/Guest Check Design System */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paper colors */
+  --paper-cream: #faf6e9;
+  --paper-white: #fffef9;
+  --paper-aged: #f5f0dc;
+
+  /* Ink colors */
+  --ink-black: #1a1a1a;
+  --ink-blue: #2b4b8c;
+  --ink-red: #c41e3a;
+  --ink-green: #2d5a27;
+
+  /* Accent colors */
+  --check-blue: #4a7fc1;
+  --highlight-yellow: #fff066;
+  --stamp-red: #d32f2f;
+
+  /* Background patterns */
+  --line-color: #c5d4e8;
+  --grid-color: #e8e0cc;
+
+  /* Typography */
+  --font-display: 'Courier New', 'Courier', monospace;
+  --font-handwritten: 'Georgia', serif;
+  --font-body: 'Arial', sans-serif;
+
+  /* Shadows and effects */
+  --paper-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+  --paper-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper-cream: var(--paper-cream);
+  --color-paper-white: var(--paper-white);
+  --color-ink-black: var(--ink-black);
+  --color-ink-blue: var(--ink-blue);
+  --color-ink-red: var(--ink-red);
+  --color-check-blue: var(--check-blue);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #4a7fc1;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 19px,
+      #3d6ba8 19px,
+      #3d6ba8 20px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 19px,
+      #3d6ba8 19px,
+      #3d6ba8 20px);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* Paper card - main container style */
+.paper-card {
+  background: var(--paper-cream);
+  background-image:
+    repeating-linear-gradient(transparent,
+      transparent 27px,
+      var(--line-color) 27px,
+      var(--line-color) 28px);
+  border: 2px solid var(--ink-black);
+  border-radius: 0;
+  box-shadow: var(--paper-shadow);
+  position: relative;
+}
+
+/* Perforated edge effect */
+.paper-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg,
+      var(--paper-cream) 0px,
+      var(--paper-cream) 8px,
+      transparent 8px,
+      transparent 12px);
+  border-bottom: 1px dashed var(--ink-black);
+}
+
+/* Receipt style card */
+.receipt-card {
+  background: var(--paper-white);
+  border: none;
+  box-shadow: var(--paper-shadow);
+  position: relative;
+  padding: 2rem;
+}
+
+.receipt-card::before,
+.receipt-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: linear-gradient(135deg,
+      transparent 33.33%,
+      var(--paper-white) 33.33%,
+      var(--paper-white) 66.66%,
+      transparent 66.66%);
+  background-size: 14px 100%;
+}
+
+.receipt-card::before {
+  top: -12px;
+  transform: rotate(180deg);
+}
+
+.receipt-card::after {
+  bottom: -12px;
+}
+
+/* Guest check header */
+.check-header {
+  background: var(--ink-red);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 3px solid var(--ink-black);
+  text-align: center;
+}
+
+/* Typewriter text */
+.typewriter {
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+}
+
+/* Handwritten style */
+.handwritten {
+  font-family: var(--font-handwritten);
+  font-style: italic;
+}
+
+/* Line items */
+.line-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted var(--ink-black);
+}
+
+.line-item:last-child {
+  border-bottom: none;
+}
+
+/* Stamp effect */
+.stamp {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-family: var(--font-display);
+  font-weight: bold;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  opacity: 0.85;
+}
+
+.stamp-approved {
+  border-color: var(--ink-green);
+  color: var(--ink-green);
+}
+
+/* Checkmark */
+.checkmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink-black);
+  background: var(--paper-white);
+}
+
+.checkmark.checked {
+  background: var(--ink-red);
+  color: white;
+}
+
+/* Button styles - bill aesthetic */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 2px solid var(--ink-black);
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--ink-red);
+  color: white;
+  border-color: var(--ink-red);
+}
+
+.btn-primary:hover {
+  background: #a31830;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--ink-black);
+}
+
+.btn-secondary {
+  background: var(--paper-cream);
+  color: var(--ink-black);
+}
+
+.btn-secondary:hover {
+  background: var(--highlight-yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--ink-black);
+}
+
+/* Input styling */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--paper-white);
+  border: 2px solid var(--ink-black);
+  border-radius: 0;
+  color: var(--ink-black);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink-blue);
+  box-shadow: 4px 4px 0 var(--ink-blue);
+}
+
+.input::placeholder {
+  color: #888;
+  font-style: italic;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid;
+}
+
+.badge-success {
+  background: #d4edda;
+  border-color: var(--ink-green);
+  color: var(--ink-green);
+}
+
+.badge-warning {
+  background: var(--highlight-yellow);
+  border-color: var(--ink-black);
+  color: var(--ink-black);
+}
+
+.badge-danger {
+  background: #f8d7da;
+  border-color: var(--ink-red);
+  color: var(--ink-red);
+}
+
+/* Number badge (like check numbers) */
+.number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--ink-red);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+
+/* Divider with text */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ink-black);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dashed var(--ink-black);
+}
+
+/* Price/total styling */
+.price {
+  font-family: var(--font-display);
+  font-weight: bold;
+}
+
+.total-line {
+  border-top: 2px solid var(--ink-black);
+  border-bottom: 2px solid var(--ink-black);
+  padding: 0.5rem 0;
+  margin: 1rem 0;
+}
+
+/* Animations */
+@keyframes stamp-in {
+  0% {
+    transform: scale(2) rotate(-15deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(0.9) rotate(-5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 0.4s ease-out forwards;
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.animate-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter 1s steps(20) forwards;
+}
+
+/* Checkered pattern utility */
+.checkered {
+  background-image:
+    linear-gradient(45deg, #000 25%, transparent 25%),
+    linear-gradient(-45deg, #000 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #000 75%),
+    linear-gradient(-45deg, transparent 75%, #000 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+}
+
+/* Red margin line (like notebook paper) */
+.margin-line {
+  border-left: 2px solid var(--ink-red);
+  padding-left: 1rem;
+  margin-left: 2rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-cream);
+  border-left: 1px solid var(--ink-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-blue);
+  border: 2px solid var(--paper-cream);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--highlight-yellow);
+  color: var(--ink-black);
 }
